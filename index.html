@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agile PO Onboarding to Claude</title>
-  <meta name="description" content="Step-by-step Claude setup guide for agile product owners, BAs and project managers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #f5f1ec; font-family: 'Epilogue', sans-serif; }
@@ -21,7 +20,6 @@
 </head>
 <body>
   <div id="root"></div>
-
   <script type="text/babel">
     const { useState } = React;
 
@@ -33,21 +31,21 @@
             id: "s1",
             title: "Create your Claude account",
             desc: "Head to claude.ai and sign up with Google or email.",
-            detail: "Go to https://claude.ai and click "Sign Up".\n\nUse your work Google account to keep things separate from personal use. Verify your email if prompted.",
+            detail: "Go to claude.ai and click Sign Up.\n\nUse your work Google account to keep things separate from personal use. Verify your email if prompted.",
             link: { label: "Open claude.ai", url: "https://claude.ai" },
           },
           {
             id: "s2",
             title: "Upgrade to Claude Pro",
             desc: "Pro (~$20/month) is required for Jira, Figma, and skill installations.",
-            detail: "Go to Settings → Plans and upgrade to Pro.\n\nThis unlocks:\n• MCP integrations (Jira, Confluence, Figma)\n• Skills installation\n• Priority access and longer context windows\n\nWithout Pro, the integrations menu won't appear.",
+            detail: "Go to Settings -> Plans and upgrade to Pro.\n\nThis unlocks:\n- MCP integrations (Jira, Confluence, Figma)\n- Skills installation\n- Priority access and longer context windows\n\nWithout Pro, the integrations menu will not appear.",
             link: { label: "Upgrade to Pro", url: "https://claude.ai/settings/plans" },
           },
           {
             id: "s3",
             title: "Download the Claude app (optional)",
             desc: "The desktop or mobile app is more convenient than the browser for long sessions.",
-            detail: "Download for Mac, Windows, iOS, or Android from https://claude.ai/download.\n\nSkills and integrations work the same in the app or browser. The app gives you quick access from your dock or home screen.",
+            detail: "Download for Mac, Windows, iOS, or Android from claude.ai/download.\n\nSkills and integrations work the same in the app or browser.",
             link: { label: "Download Claude", url: "https://claude.ai/download" },
           },
         ],
@@ -59,20 +57,20 @@
             id: "s4",
             title: "Open the integrations panel",
             desc: "Claude's connectors live in Settings. This is where you link Jira, Confluence, and Figma.",
-            detail: "In Claude, click your profile picture (top right) → Settings → Integrations.\n\nYou'll see available services. You need Atlassian (covers both Jira and Confluence) and Figma.\n\nIf you don't see this menu, confirm your plan is Pro.",
+            detail: "In Claude, click your profile picture (top right) -> Settings -> Integrations.\n\nYou need Atlassian (covers both Jira and Confluence) and Figma.\n\nIf you do not see this menu, confirm your plan is Pro.",
           },
           {
             id: "s5",
             title: "Connect Atlassian (Jira + Confluence)",
-            desc: "One integration gives Claude access to both Jira and Confluence — boards, sprints, PRDs, and issues.",
-            detail: "Click "Connect" next to Atlassian. You'll be redirected to an Atlassian authorization page.\n\nSign in with the Atlassian account that has access to your Jira project. Select your workspace.\n\nTest it — paste this into Claude:",
+            desc: "One integration gives Claude access to both Jira and Confluence.",
+            detail: "Click Connect next to Atlassian. Sign in with the Atlassian account that has access to your Jira project. Select your workspace.\n\nTest it by pasting this into Claude:",
             testPrompt: "What Jira projects do I have access to?",
           },
           {
             id: "s6",
             title: "Connect Figma",
             desc: "Lets Claude read Figma prototypes — needed for the story breakdown skill.",
-            detail: "In the same integrations panel, find Figma and click "Connect".\n\nAuthorize with your Figma account. Claude gets access to files you have permission to view.\n\nTest it — paste this into Claude:",
+            detail: "In the same integrations panel, find Figma and click Connect.\n\nAuthorize with your Figma account. Claude gets access to files you have permission to view.\n\nTest it:",
             testPrompt: "Show me my recent Figma files",
           },
         ],
@@ -84,13 +82,13 @@
             id: "s7",
             title: "Get the skill bundle",
             desc: "Get the agile-po-skills.zip from your CPO. Save it locally and unzip it.",
-            detail: "The zip contains 8 skill folders:\n\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. po-ralph          ← always-on scope guard\n8. po-session-optimizer  ← always-on session learning\n\nUnzip the file first. You'll see a folder called agile-po-skills/ with one subfolder per skill.",
+            detail: "The zip contains 8 skill folders:\n\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. po-ralph\n8. po-session-optimizer\n\nUnzip before uploading.",
           },
           {
             id: "s8",
             title: "Upload the skills to Claude",
-            desc: "Go to Settings → Skills and upload each of the 8 folders.",
-            detail: "Go to Settings → Skills (may show as "Custom Skills").\n\nUpload each skill folder individually — there are 8. Upload in this order (guards last):\n\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. po-ralph\n8. po-session-optimizer\n\nEach appears active once uploaded. Takes about 2 minutes.",
+            desc: "Go to Settings -> Skills and upload each of the 8 folders.",
+            detail: "Go to Settings -> Skills.\n\nUpload each skill folder individually in this order:\n\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. po-ralph\n8. po-session-optimizer\n\nTakes about 2 minutes total.",
           },
           {
             id: "s9",
@@ -107,48 +105,48 @@
           {
             id: "s10",
             title: "Set context at the start of every session",
-            desc: "Give Claude your project basics once at the start — avoids re-explaining every session.",
-            detail: "Paste this at the start of your first session (fill in your details):",
+            desc: "Give Claude your project basics once — avoids re-explaining every session.",
+            detail: "Paste this at the start of your first session:",
             testPrompt: "I'm a product owner working in Jira project [KEY]. Our team velocity is around [N] story points per 2-week sprint. We're planning Q[N] starting [date]. My CPO is [Name].",
           },
           {
             id: "s11",
             title: "Try initiative-to-epics with a real list",
-            desc: "Paste a priority list and watch Claude create Jira epics — with a dry-run before writing anything.",
-            detail: "Give Claude something like:\n\n"Here are the Q3 initiatives in priority order:\n1. AI Chatbot for guests\n2. Store launch\n3. Hub redesign\n\nCreate epics for these in Jira project [KEY]."\n\nClaude checks for duplicates, shows a dry-run table, waits for your confirmation. Type "create" when ready. You'll get Jira epic keys back.",
-            testPrompt: "Here are my Q3 initiatives in priority order:\n1. [Initiative 1]\n2. [Initiative 2]\n3. [Initiative 3]\n\nCreate epics for these in Jira project [KEY].",
+            desc: "Paste a priority list and watch Claude create Jira epics with a dry-run first.",
+            detail: "Give Claude something like:\n\nHere are the Q3 initiatives in priority order:\n1. AI Chatbot for guests\n2. Store launch\n3. Hub redesign\n\nCreate epics for these in Jira project [KEY].\n\nClaude checks for duplicates, shows a dry-run table, and waits for your OK before writing.",
+            testPrompt: "Here are my Q3 initiatives:\n1. [Initiative 1]\n2. [Initiative 2]\n3. [Initiative 3]\n\nCreate epics in Jira project [KEY].",
           },
           {
             id: "s12",
             title: "Test a story breakdown with PRD + Figma",
-            desc: "Share a PRD link and a Figma URL. Claude cross-references both and produces a full story list.",
-            detail: "Once you have at least one epic, try:\n\n"Here's the PRD: [Confluence URL]\nHere's the Figma prototype: [Figma URL]\n\nBreak this down into stories under epic [KEY-XX]."\n\nClaude fetches both, flags design gaps, produces a story list, and asks to confirm before writing to Jira.\n\nThis is the biggest time save in the workflow — what used to take an afternoon takes about 10 minutes.",
+            desc: "Share a PRD link and Figma URL. Claude cross-references both and produces a story list.",
+            detail: "Once you have at least one epic, try:\n\nHere is the PRD: [Confluence URL]\nHere is the Figma prototype: [Figma URL]\n\nBreak this down into stories under epic [KEY-XX].\n\nClaude fetches both, flags design gaps, and asks to confirm before writing to Jira.",
           },
           {
             id: "s13",
             title: "Understand your two always-on guards",
             desc: "po-ralph and po-session-optimizer run silently every session.",
-            detail: "po-ralph (scope guard):\nRuns before every Jira write. If you try to change something already confirmed — a story's ACs, an epic's scope, a sprint assignment — Ralph surfaces the conflict and offers: keep, override, or negotiate. Stops accidental rewrites of validated work.\n\npo-session-optimizer (efficiency + learning):\nAt session end (say "wrap up"), Claude produces a report: what was validated, what's unfinished, and a Context Pack to paste at the start of the next session.\n\nNeither interrupts your work unless something needs attention.",
+            detail: "po-ralph: Runs before every Jira write. If you try to change something already confirmed, Ralph surfaces the conflict and offers 3 options: keep, override, or negotiate.\n\npo-session-optimizer: At session end, say 'wrap up' and Claude produces a report of what was done plus a Context Pack to paste next session.",
           },
           {
             id: "s14",
             title: "Save your six quick-reference prompts",
-            desc: "One phrase per skill. Use these to trigger each workflow.",
-            detail: "→ "Here are my Q[N] priorities: [list]"\n   initiative-to-epics\n\n→ "PRD: [link] | Figma: [link] — stories for epic [KEY]"\n   prd-figma-to-stories\n\n→ "Break these stories into dev tasks"\n   story-to-dev-tasks\n\n→ "Plan the sprints for Q[N]"\n   sprint-mapper\n\n→ "Generate the status report for [CPO name]"\n   timeline-reporter\n\n→ "We need to reprioritise / descope [X]"\n   change-handler\n\nYou can also speak naturally — skills trigger on intent, not exact phrases.",
+            desc: "One phrase per skill. These are all you need.",
+            detail: "Here are my Q[N] priorities: [list]  ->  initiative-to-epics\n\nPRD: [link] | Figma: [link] - stories for epic [KEY]  ->  prd-figma-to-stories\n\nBreak these stories into dev tasks  ->  story-to-dev-tasks\n\nPlan the sprints for Q[N]  ->  sprint-mapper\n\nGenerate the status report for [CPO]  ->  timeline-reporter\n\nWe need to reprioritise / descope [X]  ->  change-handler",
           },
         ],
       },
     ];
 
     const SKILLS = [
-      { name: "initiative-to-epics",      desc: "CPO priority list → Jira epics",                    tag: "workflow" },
-      { name: "prd-figma-to-stories",     desc: "PRD + Figma prototype → user stories",              tag: "workflow" },
-      { name: "story-to-dev-tasks",       desc: "Stories → FE / BE / QA tasks",                      tag: "workflow" },
-      { name: "sprint-mapper",            desc: "Backlog + velocity → sprint plan + timeline",        tag: "workflow" },
-      { name: "timeline-reporter",        desc: "Live Jira → CPO status report",                     tag: "workflow" },
-      { name: "change-handler",           desc: "Any change → impact assessment + Jira update",      tag: "workflow" },
-      { name: "po-ralph",                 desc: "Always-on scope regression guard",                   tag: "always-on" },
-      { name: "po-session-optimizer",     desc: "Token efficiency + session wrap + context pack",     tag: "always-on" },
+      { name: "initiative-to-epics",     desc: "CPO priority list -> Jira epics",               tag: "workflow" },
+      { name: "prd-figma-to-stories",    desc: "PRD + Figma prototype -> user stories",          tag: "workflow" },
+      { name: "story-to-dev-tasks",      desc: "Stories -> FE / BE / QA tasks",                  tag: "workflow" },
+      { name: "sprint-mapper",           desc: "Backlog + velocity -> sprint plan + timeline",    tag: "workflow" },
+      { name: "timeline-reporter",       desc: "Live Jira -> CPO status report",                 tag: "workflow" },
+      { name: "change-handler",          desc: "Any change -> impact assessment + Jira update",  tag: "workflow" },
+      { name: "po-ralph",                desc: "Always-on scope regression guard",                tag: "always-on" },
+      { name: "po-session-optimizer",    desc: "Token efficiency + session wrap + context pack",  tag: "always-on" },
     ];
 
     function CopyButton({ text }) {
@@ -156,51 +154,31 @@
       return (
         <button
           onClick={() => { navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1800); }}
-          style={{
-            background: copied ? "#2d6a4f" : "#f0ede8", color: copied ? "#fff" : "#6b5e52",
-            border: "none", borderRadius: 6, padding: "5px 14px", fontSize: 11,
-            fontFamily: "'IBM Plex Mono', monospace", cursor: "pointer", transition: "all .2s",
-            fontWeight: 500, letterSpacing: ".03em",
-          }}
+          style={{ background: copied ? "#2d6a4f" : "#f0ede8", color: copied ? "#fff" : "#6b5e52", border: "none", borderRadius: 6, padding: "5px 14px", fontSize: 11, fontFamily: "'IBM Plex Mono', monospace", cursor: "pointer", transition: "all .2s", fontWeight: 500 }}
         >{copied ? "✓ copied" : "copy prompt"}</button>
       );
     }
 
     function Step({ step, checked, onToggle }) {
       const [open, setOpen] = useState(false);
-      const S = { transition: "all .25s" };
       return (
-        <div style={{ background: checked ? "#f6fbf7" : "#fff", border: `1.5px solid ${checked ? "#b7dfc6" : "#e8e2da"}`, borderRadius: 12, overflow: "hidden", ...S }}>
+        <div style={{ background: checked ? "#f6fbf7" : "#fff", border: "1.5px solid " + (checked ? "#b7dfc6" : "#e8e2da"), borderRadius: 12, overflow: "hidden", transition: "all .25s" }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 14, padding: "18px 20px", cursor: "pointer" }} onClick={() => setOpen(v => !v)}>
-            <div
-              onClick={e => { e.stopPropagation(); onToggle(); }}
-              style={{
-                width: 22, height: 22, borderRadius: 6, border: `2px solid ${checked ? "#2d6a4f" : "#c9bfb5"}`,
-                background: checked ? "#2d6a4f" : "transparent", display: "flex", alignItems: "center",
-                justifyContent: "center", flexShrink: 0, marginTop: 2, cursor: "pointer", ...S,
-              }}
-            >
+            <div onClick={e => { e.stopPropagation(); onToggle(); }} style={{ width: 22, height: 22, borderRadius: 6, border: "2px solid " + (checked ? "#2d6a4f" : "#c9bfb5"), background: checked ? "#2d6a4f" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2, cursor: "pointer", transition: "all .2s" }}>
               {checked && <svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
             </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 15, fontWeight: 600, color: checked ? "#2d6a4f" : "#1a1410", fontFamily: "'Syne',sans-serif", lineHeight: 1.35, textDecoration: checked ? "line-through" : "none", textDecorationColor: "#adc9b8" }}>
-                {step.title}
-              </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 15, fontWeight: 600, color: checked ? "#2d6a4f" : "#1a1410", fontFamily: "'Syne',sans-serif", textDecoration: checked ? "line-through" : "none", textDecorationColor: "#adc9b8" }}>{step.title}</div>
               <div style={{ fontSize: 13, color: "#8a7e75", marginTop: 4, lineHeight: 1.5 }}>{step.desc}</div>
             </div>
-            <div style={{ color: "#b0a398", fontSize: 12, marginTop: 4, flexShrink: 0, transform: open ? "rotate(180deg)" : "none", ...S }}>▾</div>
+            <div style={{ color: "#b0a398", fontSize: 12, marginTop: 4, transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }}>▾</div>
           </div>
           {open && (
             <div style={{ borderTop: "1.5px solid #f0ebe4", padding: "16px 20px 20px 56px", background: "#fdfcfb" }}>
               <div style={{ fontSize: 13, color: "#4a3f35", lineHeight: 1.8, whiteSpace: "pre-line" }}>{step.detail}</div>
               <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap", alignItems: "center" }}>
                 {step.testPrompt && <CopyButton text={step.testPrompt} />}
-                {step.link && (
-                  <a href={step.link.url} target="_blank" rel="noopener noreferrer"
-                    style={{ background: "#1a1410", color: "#fff", textDecoration: "none", borderRadius: 6, padding: "5px 14px", fontSize: 12, fontWeight: 600, letterSpacing: ".02em" }}>
-                    {step.link.label} ↗
-                  </a>
-                )}
+                {step.link && <a href={step.link.url} target="_blank" rel="noopener noreferrer" style={{ background: "#1a1410", color: "#fff", textDecoration: "none", borderRadius: 6, padding: "5px 14px", fontSize: 12, fontWeight: 600 }}>{step.link.label} ↗</a>}
               </div>
             </div>
           )}
@@ -210,24 +188,12 @@
 
     function PhaseTab({ phase, isActive, isComplete, done, onClick }) {
       return (
-        <div onClick={onClick} style={{
-          padding: "14px 16px", borderRadius: 12, cursor: "pointer", transition: "all .2s",
-          border: `1.5px solid ${isActive ? "#c8936a" : isComplete ? "#b7dfc6" : "#e8e2da"}`,
-          background: isActive ? "#fdf5ee" : isComplete ? "#f6fbf7" : "#fff",
-          display: "flex", alignItems: "center", gap: 12,
-        }}>
-          <div style={{
-            width: 36, height: 36, borderRadius: 10, flexShrink: 0, fontFamily: "serif",
-            background: isActive ? "#c8936a" : isComplete ? "#2d6a4f" : "#f0ede8",
-            color: isActive || isComplete ? "#fff" : "#8a7e75",
-            display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16,
-          }}>
+        <div onClick={onClick} style={{ padding: "14px 16px", borderRadius: 12, cursor: "pointer", transition: "all .2s", border: "1.5px solid " + (isActive ? "#c8936a" : isComplete ? "#b7dfc6" : "#e8e2da"), background: isActive ? "#fdf5ee" : isComplete ? "#f6fbf7" : "#fff", display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 10, background: isActive ? "#c8936a" : isComplete ? "#2d6a4f" : "#f0ede8", color: isActive || isComplete ? "#fff" : "#8a7e75", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>
             {isComplete ? "✓" : phase.icon}
           </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, fontFamily: "'Syne',sans-serif", letterSpacing: ".02em", color: isActive ? "#8b5a35" : isComplete ? "#2d6a4f" : "#1a1410" }}>
-              {phase.label}
-            </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, fontFamily: "'Syne',sans-serif", color: isActive ? "#8b5a35" : isComplete ? "#2d6a4f" : "#1a1410" }}>{phase.label}</div>
             <div style={{ fontSize: 11, color: "#a8998e", marginTop: 2 }}>{done}/{phase.steps.length} steps</div>
           </div>
         </div>
@@ -237,7 +203,6 @@
     function App() {
       const [checked, setChecked] = useState({});
       const [activePhase, setActivePhase] = useState(1);
-
       const toggle = id => setChecked(p => ({ ...p, [id]: !p[id] }));
       const allSteps = PHASES.flatMap(p => p.steps);
       const totalDone = allSteps.filter(s => checked[s.id]).length;
@@ -250,127 +215,85 @@
       return (
         <div style={{ minHeight: "100vh", background: "#f5f1ec" }}>
 
-          {/* ── Header ── */}
           <div style={{ background: "#1a1410", padding: "22px 24px 18px", position: "sticky", top: 0, zIndex: 10 }}>
             <div style={{ maxWidth: 860, margin: "0 auto" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 14 }}>
                 <div>
-                  <div style={{ fontSize: 10, letterSpacing: ".15em", color: "#6b5e52", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 5 }}>
-                    AGILE PO · SETUP GUIDE
-                  </div>
-                  <div style={{ fontSize: 21, fontWeight: 800, color: "#f5f1ec", fontFamily: "'Syne',sans-serif", letterSpacing: "-.02em", lineHeight: 1.2 }}>
-                    Agile PO Onboarding<br />
-                    <span style={{ color: "#c8936a" }}>to Claude</span>
-                  </div>
+                  <div style={{ fontSize: 10, letterSpacing: ".15em", color: "#6b5e52", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 5 }}>AGILE PO · SETUP GUIDE</div>
+                  <div style={{ fontSize: 21, fontWeight: 800, color: "#f5f1ec", fontFamily: "'Syne',sans-serif", letterSpacing: "-.02em", lineHeight: 1.2 }}>Agile PO Onboarding<br/><span style={{ color: "#c8936a" }}>to Claude</span></div>
                 </div>
-                <div style={{ textAlign: "right", flexShrink: 0 }}>
+                <div style={{ textAlign: "right" }}>
                   <div style={{ fontSize: 30, fontWeight: 800, fontFamily: "'Syne',sans-serif", color: pct === 100 ? "#4ade80" : "#c8936a", lineHeight: 1 }}>{pct}%</div>
                   <div style={{ fontSize: 10, color: "#6b5e52", fontFamily: "'IBM Plex Mono',monospace", marginTop: 3 }}>{totalDone}/{allSteps.length} done</div>
                 </div>
               </div>
               <div style={{ background: "#2d2520", borderRadius: 4, height: 4, overflow: "hidden" }}>
-                <div style={{ height: "100%", width: `${pct}%`, background: pct === 100 ? "#4ade80" : "#c8936a", borderRadius: 4, transition: "width .4s ease" }} />
+                <div style={{ height: "100%", width: pct + "%", background: pct === 100 ? "#4ade80" : "#c8936a", borderRadius: 4, transition: "width .4s ease" }} />
               </div>
             </div>
           </div>
 
-          {/* ── Body ── */}
           <div style={{ maxWidth: 860, margin: "0 auto", padding: "24px 20px 64px" }}>
 
-            {/* Intro */}
             <div style={{ background: "#fff8f2", border: "1.5px solid #f0d4b8", borderRadius: 12, padding: "16px 20px", marginBottom: 22, display: "flex", gap: 12 }}>
-              <div style={{ fontSize: 20, flexShrink: 0, marginTop: 1 }}>👋</div>
+              <div style={{ fontSize: 20, flexShrink: 0 }}>👋</div>
               <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#7a4f2e", fontFamily: "'Syne',sans-serif", marginBottom: 4 }}>
-                  Four phases — about 15 minutes to full setup.
-                </div>
-                <div style={{ fontSize: 13, color: "#8a6a52", lineHeight: 1.65 }}>
-                  Get Claude Pro, connect Jira & Figma, install the 8 agile skills, then run your first session end-to-end. Click any step to expand full instructions. Tick the checkbox when done.
-                </div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "#7a4f2e", fontFamily: "'Syne',sans-serif", marginBottom: 4 }}>Four phases — about 15 minutes to full setup.</div>
+                <div style={{ fontSize: 13, color: "#8a6a52", lineHeight: 1.65 }}>Get Claude Pro, connect Jira and Figma, install the 8 agile skills, then run your first session end-to-end. Click any step to expand. Tick when done.</div>
               </div>
             </div>
 
-            {/* Phase tabs */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10, marginBottom: 22 }}>
-              {PHASES.map(p => (
-                <PhaseTab key={p.id} phase={p} isActive={activePhase === p.id}
-                  isComplete={phaseComplete(p)} done={phaseDone(p)} onClick={() => setActivePhase(p.id)} />
-              ))}
+              {PHASES.map(p => <PhaseTab key={p.id} phase={p} isActive={activePhase === p.id} isComplete={phaseComplete(p)} done={phaseDone(p)} onClick={() => setActivePhase(p.id)} />)}
             </div>
 
-            {/* Phase body */}
             {!allDone ? (
-              <>
-                {/* Phase header */}
+              <div>
                 <div style={{ background: "#fff", border: "1.5px solid #e8e2da", borderRadius: 14, padding: "20px 22px", marginBottom: 12, display: "flex", alignItems: "center", gap: 16 }}>
-                  <div style={{ width: 48, height: 48, borderRadius: 14, background: "#1a1410", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, color: "#c8936a", fontFamily: "serif", flexShrink: 0 }}>
-                    {current.icon}
-                  </div>
+                  <div style={{ width: 48, height: 48, borderRadius: 14, background: "#1a1410", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, color: "#c8936a", flexShrink: 0 }}>{current.icon}</div>
                   <div>
-                    <div style={{ fontSize: 10, letterSpacing: ".12em", color: "#a8998e", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 4 }}>
-                      Phase {current.id} of {PHASES.length}
-                    </div>
-                    <div style={{ fontSize: 19, fontWeight: 800, color: "#1a1410", fontFamily: "'Syne',sans-serif", letterSpacing: "-.01em" }}>{current.label}</div>
+                    <div style={{ fontSize: 10, letterSpacing: ".12em", color: "#a8998e", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 4 }}>Phase {current.id} of {PHASES.length}</div>
+                    <div style={{ fontSize: 19, fontWeight: 800, color: "#1a1410", fontFamily: "'Syne',sans-serif" }}>{current.label}</div>
                     <div style={{ fontSize: 13, color: "#8a7e75", marginTop: 2 }}>{current.tagline}</div>
                   </div>
-                  {phaseComplete(current) && (
-                    <div style={{ marginLeft: "auto", background: "#f6fbf7", border: "1.5px solid #b7dfc6", borderRadius: 20, padding: "6px 14px", fontSize: 12, fontWeight: 600, color: "#2d6a4f", fontFamily: "'Syne',sans-serif" }}>
-                      ✓ Complete
-                    </div>
-                  )}
+                  {phaseComplete(current) && <div style={{ marginLeft: "auto", background: "#f6fbf7", border: "1.5px solid #b7dfc6", borderRadius: 20, padding: "6px 14px", fontSize: 12, fontWeight: 600, color: "#2d6a4f", fontFamily: "'Syne',sans-serif" }}>✓ Complete</div>}
                 </div>
 
-                {/* Steps */}
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {current.steps.map(s => <Step key={s.id} step={s} checked={!!checked[s.id]} onToggle={() => toggle(s.id)} />)}
                 </div>
 
-                {/* Nav */}
                 <div style={{ display: "flex", justifyContent: "space-between", marginTop: 22, gap: 12 }}>
-                  <button onClick={() => setActivePhase(v => Math.max(1, v - 1))} disabled={activePhase === 1}
-                    style={{ background: activePhase === 1 ? "#f0ede8" : "#fff", border: "1.5px solid #e8e2da", borderRadius: 10, padding: "10px 20px", fontSize: 13, fontWeight: 600, color: activePhase === 1 ? "#c0b8b0" : "#4a3f35", cursor: activePhase === 1 ? "default" : "pointer", fontFamily: "'Syne',sans-serif" }}>
-                    ← Previous
-                  </button>
-                  {activePhase < 4 && (
-                    <button onClick={() => setActivePhase(v => Math.min(4, v + 1))}
-                      style={{ background: "#1a1410", border: "none", borderRadius: 10, padding: "10px 24px", fontSize: 13, fontWeight: 700, color: "#f5f1ec", cursor: "pointer", fontFamily: "'Syne',sans-serif", letterSpacing: ".02em" }}>
-                      Next phase →
-                    </button>
-                  )}
+                  <button onClick={() => setActivePhase(v => Math.max(1, v - 1))} disabled={activePhase === 1} style={{ background: activePhase === 1 ? "#f0ede8" : "#fff", border: "1.5px solid #e8e2da", borderRadius: 10, padding: "10px 20px", fontSize: 13, fontWeight: 600, color: activePhase === 1 ? "#c0b8b0" : "#4a3f35", cursor: activePhase === 1 ? "default" : "pointer", fontFamily: "'Syne',sans-serif" }}>← Previous</button>
+                  {activePhase < 4 && <button onClick={() => setActivePhase(v => Math.min(4, v + 1))} style={{ background: "#1a1410", border: "none", borderRadius: 10, padding: "10px 24px", fontSize: 13, fontWeight: 700, color: "#f5f1ec", cursor: "pointer", fontFamily: "'Syne',sans-serif" }}>Next phase →</button>}
                 </div>
-              </>
+              </div>
             ) : (
-              /* ── All done ── */
               <div style={{ background: "#fff", border: "1.5px solid #b7dfc6", borderRadius: 16, padding: "40px 28px", textAlign: "center" }}>
                 <div style={{ fontSize: 40, marginBottom: 12 }}>🎉</div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: "#1a1410", fontFamily: "'Syne',sans-serif", letterSpacing: "-.02em", marginBottom: 8 }}>You're fully set up.</div>
-                <div style={{ fontSize: 13, color: "#6b5e52", maxWidth: 460, margin: "0 auto 28px", lineHeight: 1.7 }}>
-                  All 8 skills installed, integrations connected, workflow understood. Open Claude and start with a real initiative list.
-                </div>
+                <div style={{ fontSize: 24, fontWeight: 800, color: "#1a1410", fontFamily: "'Syne',sans-serif", marginBottom: 8 }}>You are fully set up.</div>
+                <div style={{ fontSize: 13, color: "#6b5e52", maxWidth: 460, margin: "0 auto 28px", lineHeight: 1.7 }}>All 8 skills installed, integrations connected. Open Claude and start with a real initiative list.</div>
                 <div style={{ background: "#1a1410", borderRadius: 14, padding: "22px 26px", textAlign: "left", maxWidth: 540, margin: "0 auto" }}>
                   <div style={{ fontSize: 10, letterSpacing: ".15em", color: "#6b5e52", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 14 }}>Quick Reference</div>
                   {[
-                    ['"Here are my Q[N] priorities: [list]"',             "initiative-to-epics"],
-                    ['"PRD: [link] | Figma: [link] → stories for [KEY]"', "prd-figma-to-stories"],
-                    ['"Break these stories into dev tasks"',               "story-to-dev-tasks"],
-                    ['"Plan the sprints for Q[N]"',                        "sprint-mapper"],
-                    ['"Generate the status report for [CPO]"',             "timeline-reporter"],
-                    ['"We need to reprioritise / descope [X]"',            "change-handler"],
+                    ["Here are my Q[N] priorities: [list]", "initiative-to-epics"],
+                    ["PRD: [link] | Figma: [link] -> stories for [KEY]", "prd-figma-to-stories"],
+                    ["Break these stories into dev tasks", "story-to-dev-tasks"],
+                    ["Plan the sprints for Q[N]", "sprint-mapper"],
+                    ["Generate the status report for [CPO]", "timeline-reporter"],
+                    ["We need to reprioritise / descope [X]", "change-handler"],
                   ].map(([p, s], i) => (
                     <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: i < 5 ? 11 : 0, flexWrap: "wrap" }}>
                       <div style={{ fontSize: 11, color: "#e8d5be", fontFamily: "'IBM Plex Mono',monospace", flex: 1, minWidth: 190 }}>{p}</div>
-                      <div style={{ fontSize: 10, color: "#c8936a", fontFamily: "'IBM Plex Mono',monospace", flexShrink: 0 }}>→ {s}</div>
+                      <div style={{ fontSize: 10, color: "#c8936a", fontFamily: "'IBM Plex Mono',monospace" }}>-> {s}</div>
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* ── Skill glossary ── */}
             <div style={{ marginTop: 40 }}>
-              <div style={{ fontSize: 10, letterSpacing: ".12em", color: "#a8998e", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 14 }}>
-                The 8 Skills — What Each One Does
-              </div>
+              <div style={{ fontSize: 10, letterSpacing: ".12em", color: "#a8998e", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 14 }}>The 8 Skills</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 10 }}>
                 {SKILLS.map(sk => (
                   <div key={sk.name} style={{ background: "#fff", border: "1.5px solid #e8e2da", borderRadius: 10, padding: "14px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -378,25 +301,15 @@
                       <div style={{ fontSize: 12, fontWeight: 700, color: "#1a1410", fontFamily: "'IBM Plex Mono',monospace", marginBottom: 4 }}>{sk.name}</div>
                       <div style={{ fontSize: 12, color: "#8a7e75", lineHeight: 1.5 }}>{sk.desc}</div>
                     </div>
-                    <div style={{
-                      fontSize: 9, letterSpacing: ".08em", textTransform: "uppercase", borderRadius: 4, padding: "3px 7px",
-                      fontFamily: "'IBM Plex Mono',monospace", flexShrink: 0, marginTop: 2,
-                      background: sk.tag === "always-on" ? "#fdf5ee" : "#f0f7f3",
-                      color:      sk.tag === "always-on" ? "#8b5a35"  : "#2d6a4f",
-                      border:    `1px solid ${sk.tag === "always-on" ? "#e8c9a8" : "#b7dfc6"}`,
-                    }}>{sk.tag}</div>
+                    <div style={{ fontSize: 9, letterSpacing: ".08em", textTransform: "uppercase", borderRadius: 4, padding: "3px 7px", fontFamily: "'IBM Plex Mono',monospace", flexShrink: 0, marginTop: 2, background: sk.tag === "always-on" ? "#fdf5ee" : "#f0f7f3", color: sk.tag === "always-on" ? "#8b5a35" : "#2d6a4f", border: "1px solid " + (sk.tag === "always-on" ? "#e8c9a8" : "#b7dfc6") }}>{sk.tag}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Footer */}
             <div style={{ marginTop: 44, textAlign: "center" }}>
-              <div style={{ fontSize: 11, color: "#c0b5aa", fontFamily: "'IBM Plex Mono',monospace", letterSpacing: ".08em" }}>
-                Built by Catalin · 2025
-              </div>
+              <div style={{ fontSize: 11, color: "#c0b5aa", fontFamily: "'IBM Plex Mono',monospace" }}>Built by Catalin · 2025</div>
             </div>
-
           </div>
         </div>
       );
