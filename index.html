@@ -25,7 +25,7 @@
 
     const PHASES = [
       {
-        id: 1, icon: "✦", label: "Get Claude", tagline: "Create your account & choose a plan",
+        id: 1, icon: "✦", label: "Get Claude", tagline: "Create your account and choose a plan",
         steps: [
           {
             id: "s1",
@@ -44,19 +44,19 @@
           {
             id: "s3",
             title: "Download the Claude app (optional)",
-            desc: "The desktop or mobile app is more convenient than the browser for long sessions.",
-            detail: "Download for Mac, Windows, iOS, or Android from claude.ai/download.\n\nSkills and integrations work the same in the app or browser.",
+            desc: "The desktop or mobile app is more convenient for long sessions.",
+            detail: "Download for Mac, Windows, iOS, or Android from claude.ai/download.\n\nSkills and integrations work identically in the app or browser.",
             link: { label: "Download Claude", url: "https://claude.ai/download" },
           },
         ],
       },
       {
-        id: 2, icon: "⬡", label: "Connect Tools", tagline: "Link Jira, Confluence & Figma",
+        id: 2, icon: "⬡", label: "Connect Tools", tagline: "Link Jira, Confluence and Figma",
         steps: [
           {
             id: "s4",
             title: "Open the integrations panel",
-            desc: "Claude's connectors live in Settings. This is where you link Jira, Confluence, and Figma.",
+            desc: "Claude connectors live in Settings. This is where you link Jira, Confluence, and Figma.",
             detail: "In Claude, click your profile picture (top right) -> Settings -> Integrations.\n\nYou need Atlassian (covers both Jira and Confluence) and Figma.\n\nIf you do not see this menu, confirm your plan is Pro.",
           },
           {
@@ -69,30 +69,30 @@
           {
             id: "s6",
             title: "Connect Figma",
-            desc: "Lets Claude read Figma prototypes — needed for the story breakdown skill.",
+            desc: "Lets Claude read Figma prototypes -- needed for the story breakdown and UAT skills.",
             detail: "In the same integrations panel, find Figma and click Connect.\n\nAuthorize with your Figma account. Claude gets access to files you have permission to view.\n\nTest it:",
             testPrompt: "Show me my recent Figma files",
           },
         ],
       },
       {
-        id: 3, icon: "◈", label: "Install Skills", tagline: "Upload the 8-skill bundle",
+        id: 3, icon: "◈", label: "Install Skills", tagline: "Upload the full skill bundle",
         steps: [
           {
             id: "s7",
-            title: "Get the skill bundle",
-            desc: "Get the agile-po-skills.zip from your CPO. Save it locally and unzip it.",
-            detail: "The zip contains 8 skill folders:\n\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. po-ralph\n8. po-session-optimizer\n\nUnzip before uploading.",
+            title: "Get the skill bundle from Catalin",
+            desc: "Ask Catalin for the agile-po-skills.zip file. Save it locally and unzip it.",
+            detail: "The zip contains 9 skill folders:\n\nWorkflow skills:\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. uat-bot\n\nAlways-on guards:\n8. po-ralph\n9. po-session-optimizer\n\nUnzip the file before uploading.",
           },
           {
             id: "s8",
             title: "Upload the skills to Claude",
-            desc: "Go to Settings -> Skills and upload each of the 8 folders.",
-            detail: "Go to Settings -> Skills.\n\nUpload each skill folder individually in this order:\n\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. po-ralph\n8. po-session-optimizer\n\nTakes about 2 minutes total.",
+            desc: "Go to Settings -> Skills and upload each of the 9 folders.",
+            detail: "Go to Settings -> Skills (may show as Custom Skills).\n\nUpload each skill folder individually. Upload workflow skills first, guards last:\n\n1. initiative-to-epics\n2. prd-figma-to-stories\n3. story-to-dev-tasks\n4. sprint-mapper\n5. timeline-reporter\n6. change-handler\n7. uat-bot\n8. po-ralph\n9. po-session-optimizer\n\nTakes about 2-3 minutes total.",
           },
           {
             id: "s9",
-            title: "Verify all 8 skills are active",
+            title: "Verify all 9 skills are active",
             desc: "Quick check before your first real session.",
             detail: "In a new Claude conversation, paste this:",
             testPrompt: "What skills do you have installed?",
@@ -105,7 +105,7 @@
           {
             id: "s10",
             title: "Set context at the start of every session",
-            desc: "Give Claude your project basics once — avoids re-explaining every session.",
+            desc: "Give Claude your project basics once -- avoids re-explaining every session.",
             detail: "Paste this at the start of your first session:",
             testPrompt: "I'm a product owner working in Jira project [KEY]. Our team velocity is around [N] story points per 2-week sprint. We're planning Q[N] starting [date]. My CPO is [Name].",
           },
@@ -113,40 +113,48 @@
             id: "s11",
             title: "Try initiative-to-epics with a real list",
             desc: "Paste a priority list and watch Claude create Jira epics with a dry-run first.",
-            detail: "Give Claude something like:\n\nHere are the Q3 initiatives in priority order:\n1. AI Chatbot for guests\n2. Store launch\n3. Hub redesign\n\nCreate epics for these in Jira project [KEY].\n\nClaude checks for duplicates, shows a dry-run table, and waits for your OK before writing.",
+            detail: "Give Claude your initiatives in priority order. It will check for duplicates, show a dry-run table, and wait for your confirmation before writing anything to Jira.\n\nTest it:",
             testPrompt: "Here are my Q3 initiatives:\n1. [Initiative 1]\n2. [Initiative 2]\n3. [Initiative 3]\n\nCreate epics in Jira project [KEY].",
           },
           {
             id: "s12",
             title: "Test a story breakdown with PRD + Figma",
-            desc: "Share a PRD link and Figma URL. Claude cross-references both and produces a story list.",
-            detail: "Once you have at least one epic, try:\n\nHere is the PRD: [Confluence URL]\nHere is the Figma prototype: [Figma URL]\n\nBreak this down into stories under epic [KEY-XX].\n\nClaude fetches both, flags design gaps, and asks to confirm before writing to Jira.",
+            desc: "Share a PRD link and Figma URL. Claude cross-references both and produces a full story list.",
+            detail: "Once you have at least one epic:\n\nHere is the PRD: [Confluence URL]\nHere is the Figma prototype: [Figma URL]\n\nBreak this down into stories under epic [KEY-XX].\n\nClaude fetches both, flags design gaps, and asks to confirm before writing to Jira. What used to take an afternoon takes about 10 minutes.",
           },
           {
             id: "s13",
-            title: "Understand your two always-on guards",
-            desc: "po-ralph and po-session-optimizer run silently every session.",
-            detail: "po-ralph: Runs before every Jira write. If you try to change something already confirmed, Ralph surfaces the conflict and offers 3 options: keep, override, or negotiate.\n\npo-session-optimizer: At session end, say 'wrap up' and Claude produces a report of what was done plus a Context Pack to paste next session.",
+            title: "Try uat-bot on a staging feature",
+            desc: "Point uat-bot at a staging URL. It explores, maps, writes UATs, and drafts the help article.",
+            detail: "Once a feature is built on staging, use:\n\n/uat-bot [staging URL or feature name]\n\nuat-bot runs in 5 phases with approval gates between each:\n1. Explore -- clicks through staging, screenshots all states\n2. Map -- produces a feature map of what it found\n3. Compare -- checks against PRD or Figma if you provide one\n4. UAT -- writes a full test suite for your sign-off\n5. Knowledge article -- drafts the customer-facing help content\n\nYou approve each phase before it moves to the next.",
+            testPrompt: "/uat-bot [staging URL or feature name]",
           },
           {
             id: "s14",
-            title: "Save your six quick-reference prompts",
+            title: "Understand your two always-on guards",
+            desc: "po-ralph and po-session-optimizer run silently every session.",
+            detail: "po-ralph: Runs before every Jira write. If you try to change something already confirmed, Ralph surfaces the conflict and offers 3 options: keep, override, or negotiate. Stops accidental overwrites of validated work.\n\npo-session-optimizer: At session end, say wrap up and Claude produces a report of what was validated, what is unfinished, and a Context Pack to paste at the start of the next session.",
+          },
+          {
+            id: "s15",
+            title: "Save your quick-reference prompts",
             desc: "One phrase per skill. These are all you need.",
-            detail: "Here are my Q[N] priorities: [list]  ->  initiative-to-epics\n\nPRD: [link] | Figma: [link] - stories for epic [KEY]  ->  prd-figma-to-stories\n\nBreak these stories into dev tasks  ->  story-to-dev-tasks\n\nPlan the sprints for Q[N]  ->  sprint-mapper\n\nGenerate the status report for [CPO]  ->  timeline-reporter\n\nWe need to reprioritise / descope [X]  ->  change-handler",
+            detail: "Here are my Q[N] priorities: [list]  ->  initiative-to-epics\n\nPRD: [link] | Figma: [link] -> stories for [KEY]  ->  prd-figma-to-stories\n\nBreak these stories into dev tasks  ->  story-to-dev-tasks\n\nPlan the sprints for Q[N]  ->  sprint-mapper\n\nGenerate the status report for [CPO]  ->  timeline-reporter\n\nWe need to reprioritise / descope [X]  ->  change-handler\n\n/uat-bot [staging URL]  ->  uat-bot",
           },
         ],
       },
     ];
 
     const SKILLS = [
-      { name: "initiative-to-epics",     desc: "CPO priority list -> Jira epics",               tag: "workflow" },
-      { name: "prd-figma-to-stories",    desc: "PRD + Figma prototype -> user stories",          tag: "workflow" },
-      { name: "story-to-dev-tasks",      desc: "Stories -> FE / BE / QA tasks",                  tag: "workflow" },
-      { name: "sprint-mapper",           desc: "Backlog + velocity -> sprint plan + timeline",    tag: "workflow" },
-      { name: "timeline-reporter",       desc: "Live Jira -> CPO status report",                 tag: "workflow" },
-      { name: "change-handler",          desc: "Any change -> impact assessment + Jira update",  tag: "workflow" },
-      { name: "po-ralph",                desc: "Always-on scope regression guard",                tag: "always-on" },
-      { name: "po-session-optimizer",    desc: "Token efficiency + session wrap + context pack",  tag: "always-on" },
+      { name: "initiative-to-epics",     desc: "CPO priority list -> Jira epics",                         tag: "workflow" },
+      { name: "prd-figma-to-stories",    desc: "PRD + Figma prototype -> user stories",                   tag: "workflow" },
+      { name: "story-to-dev-tasks",      desc: "Stories -> FE / BE / QA tasks",                           tag: "workflow" },
+      { name: "sprint-mapper",           desc: "Backlog + velocity -> sprint plan + timeline",             tag: "workflow" },
+      { name: "timeline-reporter",       desc: "Live Jira -> CPO status report",                          tag: "workflow" },
+      { name: "change-handler",          desc: "Any change -> impact assessment + Jira update",           tag: "workflow" },
+      { name: "uat-bot",                 desc: "Staging exploration -> UATs + knowledge article",          tag: "workflow" },
+      { name: "po-ralph",                desc: "Scope regression guard -- fires before every Jira write",  tag: "always-on" },
+      { name: "po-session-optimizer",    desc: "Token efficiency + session wrap + context pack",           tag: "always-on" },
     ];
 
     function CopyButton({ text }) {
@@ -216,7 +224,7 @@
         <div style={{ minHeight: "100vh", background: "#f5f1ec" }}>
 
           <div style={{ background: "#1a1410", padding: "22px 24px 18px", position: "sticky", top: 0, zIndex: 10 }}>
-            <div style={{ maxWidth: 860, margin: "0 auto" }}>
+            <div style={{ maxWidth: 900, margin: "0 auto" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 14 }}>
                 <div>
                   <div style={{ fontSize: 10, letterSpacing: ".15em", color: "#6b5e52", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 5 }}>AGILE PO · SETUP GUIDE</div>
@@ -233,13 +241,13 @@
             </div>
           </div>
 
-          <div style={{ maxWidth: 860, margin: "0 auto", padding: "24px 20px 64px" }}>
+          <div style={{ maxWidth: 900, margin: "0 auto", padding: "24px 20px 64px" }}>
 
             <div style={{ background: "#fff8f2", border: "1.5px solid #f0d4b8", borderRadius: 12, padding: "16px 20px", marginBottom: 22, display: "flex", gap: 12 }}>
               <div style={{ fontSize: 20, flexShrink: 0 }}>👋</div>
               <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#7a4f2e", fontFamily: "'Syne',sans-serif", marginBottom: 4 }}>Four phases — about 15 minutes to full setup.</div>
-                <div style={{ fontSize: 13, color: "#8a6a52", lineHeight: 1.65 }}>Get Claude Pro, connect Jira and Figma, install the 8 agile skills, then run your first session end-to-end. Click any step to expand. Tick when done.</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "#7a4f2e", fontFamily: "'Syne',sans-serif", marginBottom: 4 }}>Four phases -- about 20 minutes to full setup.</div>
+                <div style={{ fontSize: 13, color: "#8a6a52", lineHeight: 1.65 }}>Get Claude Pro, connect Jira and Figma, install the 9 agile skills, then run your first session end-to-end. Click any step to expand full instructions. Tick the checkbox when done.</div>
               </div>
             </div>
 
@@ -272,20 +280,21 @@
               <div style={{ background: "#fff", border: "1.5px solid #b7dfc6", borderRadius: 16, padding: "40px 28px", textAlign: "center" }}>
                 <div style={{ fontSize: 40, marginBottom: 12 }}>🎉</div>
                 <div style={{ fontSize: 24, fontWeight: 800, color: "#1a1410", fontFamily: "'Syne',sans-serif", marginBottom: 8 }}>You are fully set up.</div>
-                <div style={{ fontSize: 13, color: "#6b5e52", maxWidth: 460, margin: "0 auto 28px", lineHeight: 1.7 }}>All 8 skills installed, integrations connected. Open Claude and start with a real initiative list.</div>
-                <div style={{ background: "#1a1410", borderRadius: 14, padding: "22px 26px", textAlign: "left", maxWidth: 540, margin: "0 auto" }}>
+                <div style={{ fontSize: 13, color: "#6b5e52", maxWidth: 480, margin: "0 auto 28px", lineHeight: 1.7 }}>All 9 skills installed, integrations connected. Open Claude and start with a real initiative list.</div>
+                <div style={{ background: "#1a1410", borderRadius: 14, padding: "22px 26px", textAlign: "left", maxWidth: 580, margin: "0 auto" }}>
                   <div style={{ fontSize: 10, letterSpacing: ".15em", color: "#6b5e52", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 14 }}>Quick Reference</div>
                   {[
-                    ["Here are my Q[N] priorities: [list]", "initiative-to-epics"],
-                    ["PRD: [link] | Figma: [link] -> stories for [KEY]", "prd-figma-to-stories"],
-                    ["Break these stories into dev tasks", "story-to-dev-tasks"],
-                    ["Plan the sprints for Q[N]", "sprint-mapper"],
-                    ["Generate the status report for [CPO]", "timeline-reporter"],
-                    ["We need to reprioritise / descope [X]", "change-handler"],
+                    ["Here are my Q[N] priorities: [list]",             "initiative-to-epics"],
+                    ["PRD: [link] | Figma: [link] -> stories for [KEY]","prd-figma-to-stories"],
+                    ["Break these stories into dev tasks",               "story-to-dev-tasks"],
+                    ["Plan the sprints for Q[N]",                        "sprint-mapper"],
+                    ["Generate the status report for [CPO]",             "timeline-reporter"],
+                    ["We need to reprioritise / descope [X]",            "change-handler"],
+                    ["/uat-bot [staging URL or feature name]",           "uat-bot"],
                   ].map(([p, s], i) => (
-                    <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: i < 5 ? 11 : 0, flexWrap: "wrap" }}>
-                      <div style={{ fontSize: 11, color: "#e8d5be", fontFamily: "'IBM Plex Mono',monospace", flex: 1, minWidth: 190 }}>{p}</div>
-                      <div style={{ fontSize: 10, color: "#c8936a", fontFamily: "'IBM Plex Mono',monospace" }}>-> {s}</div>
+                    <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: i < 6 ? 11 : 0, flexWrap: "wrap" }}>
+                      <div style={{ fontSize: 11, color: "#e8d5be", fontFamily: "'IBM Plex Mono',monospace", flex: 1, minWidth: 200 }}>{p}</div>
+                      <div style={{ fontSize: 10, color: "#c8936a", fontFamily: "'IBM Plex Mono',monospace", flexShrink: 0 }}>-> {s}</div>
                     </div>
                   ))}
                 </div>
@@ -293,7 +302,7 @@
             )}
 
             <div style={{ marginTop: 40 }}>
-              <div style={{ fontSize: 10, letterSpacing: ".12em", color: "#a8998e", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 14 }}>The 8 Skills</div>
+              <div style={{ fontSize: 10, letterSpacing: ".12em", color: "#a8998e", fontFamily: "'IBM Plex Mono',monospace", textTransform: "uppercase", marginBottom: 14 }}>The 9 Skills</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 10 }}>
                 {SKILLS.map(sk => (
                   <div key={sk.name} style={{ background: "#fff", border: "1.5px solid #e8e2da", borderRadius: 10, padding: "14px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
